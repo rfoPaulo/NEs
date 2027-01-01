@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DJEN — Notas Trabalhistas</title>
+<title>DJEN — Notas de Expediente</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -395,13 +395,13 @@ html[data-tema="escuro"] .atalho{color:#0F172A!important}
 <header class="masthead">
   <div>
     <p class="kicker">Procuradoria-Geral do Estado · RS</p>
-    <h1>DJEN — Notas Trabalhistas</h1>
+    <h1>DJEN — Notas de Expediente</h1>
     <p class="sub">Busca as notas de expediente publicadas no Diário de Justiça Eletrônico Nacional.</p>
   </div>
   <div class="direita">
     <nav class="appnav">
-      <a href="https://rfopaulo.github.io/NotasTrab/" class="atual"><span class="pt"></span>DJEN</a>
-      <a href="https://rfopaulo.github.io/NotasTrab/bdxsupp.html"><span class="pt"></span>BDxSUPP</a>
+      <a href="https://rfopaulo.github.io/NEs/" class="atual"><span class="pt"></span>DJEN</a>
+      <a href="https://rfopaulo.github.io/NEs/bdxsupp.html"><span class="pt"></span>BDxSUPP</a>
     </nav>
       <label class="chave-av" title="Mostra as configurações técnicas"><input type="checkbox" id="chkAvancado"><span class="sw"></span>Modo avançado</label>
     <button id="tema-btn" onclick="alternarTema()">☾ Tema escuro</button>
@@ -412,6 +412,7 @@ html[data-tema="escuro"] .atalho{color:#0F172A!important}
   <nav class="nav">
     <button id="tab-partes" class="ativo" onclick="mudarAba('partes')">🔎 Busca por Parte</button>
     <button id="tab-processos" onclick="mudarAba('processos')">📋 Processos Monitorados</button>
+    <button id="tab-metroplan" onclick="mudarAba('metroplan')">📋 Lista da METROPLAN</button>
     <button id="tab-config" class="so-avancado" onclick="mudarAba('config')">⚙ Configurações</button>
   </nav>
 
@@ -533,6 +534,69 @@ CEEE-PAR</textarea>
     </div>
   </section>
 
+  <!-- ============ LISTA DA METROPLAN ============ -->
+  <section id="aba-metroplan" class="oculto">
+    <div class="card raised">
+      <h2>Lista da METROPLAN</h2>
+      <div class="aviso-trib info" id="mt-trib"><span class="txt">Verificando se os tribunais já enviaram as notas…</span></div>
+
+      <div class="passo"><span class="n">1</span><div class="c">
+        <p class="t">Escolha o período</p>
+        <div class="grid">
+          <div><label for="mt-data-ini">Data inicial</label><input type="date" id="mt-data-ini"></div>
+          <div><label for="mt-data-fim">Data final</label><input type="date" id="mt-data-fim"></div>
+        </div>
+      </div></div>
+
+      <div class="passo"><span class="n">2</span><div class="c">
+        <p class="t">Traga a lista de processos <span id="mt-qtd" class="tag zero">0 processos</span></p>
+        <div class="acoes" style="margin-top:0;margin-bottom:12px">
+          <button class="btn" onclick="baixarListaMetroplan()">⬇ Baixar a lista</button>
+          <button class="btn" onclick="document.getElementById('mt-file').click()">📂 Escolher o arquivo baixado</button>
+          <button class="btn so-avancado" onclick="window.open(LINK_POWERAPPS,'_blank')">Atualizar lista (Power Apps)</button>
+          <input type="file" id="mt-file" accept=".txt,.csv" class="oculto" onchange="carregarTxtMetroplan(event)">
+        </div>
+        <div id="mt-drop" class="dropzone">
+          <p class="dica">…ou arraste o arquivo <b>listaMetroplan.txt</b> para esta área</p>
+          <textarea id="mt-processos" class="so-avancado" placeholder="Ou cole aqui os números dos processos, um por linha"></textarea>
+        </div>
+        <p class="hint">Lista em uso: <span id="mt-fonte">nenhuma — baixe a lista e arraste o arquivo</span></p>
+      </div></div>
+
+      <div class="passo"><span class="n">3</span><div class="c">
+        <p class="t">Clique para buscar</p>
+        <button class="btn primary block" id="mt-btn" onclick="buscarMetroplan()">🔍 Buscar notas</button>
+        <div class="progress"><i id="mt-barra"></i></div>
+        <p class="progress-txt" id="mt-progresso">Aguardando a busca</p>
+        <div class="acoes" style="margin-top:6px"><button class="btn ghost" onclick="pararMetroplan()">■ Parar a busca</button></div>
+        <div class="status oculto" id="mt-status"></div>
+      </div></div>
+
+      <div class="passo"><span class="n">4</span><div class="c">
+        <p class="t">Veja o resultado e gere o e-mail</p>
+        <div class="acoes" style="margin-top:0">
+          <button class="btn" id="mt-ver" disabled onclick="abrirVisualizador('metroplan')">👁 Ver resultados</button>
+          <button class="btn amber" id="mt-eml" disabled onclick="baixarEML('metroplan')">✉ Baixar e-mail</button>
+        </div>
+      </div></div>
+
+      <div class="so-avancado">
+        <details class="mais" open><summary>Opções avançadas da busca</summary><div class="dentro">
+          <div class="grid-4">
+            <div><label for="mt-tentativas">Máx. tentativas</label><input type="number" id="mt-tentativas" value="5" min="1" max="15"></div>
+            <div><label for="mt-pausa">Pausa entre processos (ms)</label><input type="number" id="mt-pausa" value="1200" min="0" step="100"></div>
+            <div><label for="mt-429">Espera após HTTP 429 (s)</label><input type="number" id="mt-429" value="30" min="5"></div>
+          </div>
+          <div class="acoes">
+            <button class="btn" onclick="baixarJSON('metroplan')">Salvar arquivo de dados (JSON PAD)</button>
+            <button class="btn" onclick="baixarLog()">Salvar registro técnico (log)</button>
+          </div>
+          <div class="anexos-lista" id="mt-anexos">Nenhuma busca executada — os anexos aparecerão aqui.</div>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CONFIGURAÇÕES ============ -->
   <section id="aba-config" class="oculto">
     <div class="card raised">
@@ -546,6 +610,7 @@ CEEE-PAR</textarea>
             <option value="escuro">Escuro</option>
           </select></div>
         <div class="full"><label for="c-url-lista">URL de download do listaMonitoradosPTRAB.txt</label><input id="c-url-lista"></div>
+        <div class="full"><label for="c-url-metroplan">URL de download do listaMetroplan.txt</label><input id="c-url-metroplan"></div>
       </div>
       <div class="acoes"><button class="btn" onclick="abrirTribunais()">Ver tabela dos tribunais</button></div>
     </div>
@@ -560,7 +625,7 @@ CEEE-PAR</textarea>
 <div class="painel oculto" id="painel-trib" onclick="if(event.target===this)fecharTribunais()">
   <div class="cx">
     <div class="cab"><h2>Último envio por tribunal</h2><button class="x" onclick="fecharTribunais()" title="Fechar">×</button></div>
-    <p class="hint" style="margin:0 0 14px">TRT4 primeiro; depois os tribunais com WebJur e, por fim, os sem WebJur. Estas datas vão no final dos e-mails.</p>
+    <p class="hint" style="margin:0 0 14px">TRT4 primeiro; depois TJRS e TRF4; em seguida os tribunais com WebJur e, por fim, os sem WebJur. Estas datas vão no final dos e-mails.</p>
     <div id="t-saida">Consultando…</div>
     <div class="acoes"><button class="btn" onclick="buscarTribunais()">↻ Atualizar</button><button class="btn primary" onclick="fecharTribunais()">Fechar</button></div>
   </div>
@@ -569,17 +634,19 @@ CEEE-PAR</textarea>
 <script>
 /* ================== LINKS ================== */
 const URL_LISTA_DOWNLOAD = "https://rsgovbr-my.sharepoint.com/personal/paulo-oliveira_pge_rs_gov_br/_layouts/15/download.aspx?SourceUrl=%2Fpersonal%2Fpaulo%2Doliveira%5Fpge%5Frs%5Fgov%5Fbr%2FDocuments%2FlistaMonitoradosPTRAB%2Etxt";
+const URL_METROPLAN_DOWNLOAD = "https://rsgovbr-my.sharepoint.com/personal/paulo-oliveira_pge_rs_gov_br/_layouts/15/download.aspx?SourceUrl=%2Fpersonal%2Fpaulo%2Doliveira%5Fpge%5Frs%5Fgov%5Fbr%2FDocuments%2FlistaMetroplan%2Etxt";
 const LINK_POWERAPPS  = "https://apps.powerapps.com/play/e/default-15dcd909-8dc0-40e9-a1e5-cecb053cdd1a/a/9153e8a8-a9c5-46aa-9d6f-068396531413?tenantId=15dcd909-8dc0-40e9-a1e5-cecb053cdd1a";
 const URL_VERJSON     = "https://rfopaulo.github.io/VerJSON/";
 const LISTA_SEC       = "https://rsgovbr-my.sharepoint.com/personal/paulo-oliveira_pge_rs_gov_br/Lists/SEC%20%20NEs%20Trabalhistas/AllItems.aspx?env=WebViewList";
 const LISTA_REGISTROS = "https://rsgovbr-my.sharepoint.com/personal/paulo-oliveira_pge_rs_gov_br/Lists/Registros%20NEs%20Trabalhistas/AllItems.aspx?env=WebViewList";
 
 let ESTADO = {modo:'partes', bruto:[], unicos:[], resumo:{}, log:[], parar:false, inicio:null};
-const RESULTADOS = {partes:null, processos:null};
+const RESULTADOS = {partes:null, processos:null, metroplan:null};
 /* marcações de conferido — persistem por modo e sobrevivem ao fechar/alternar */
 const CONFERIDOS = {
   partes:    {proc:new Set(), flat:new Set()},
   processos: {proc:new Set(), flat:new Set()},
+  metroplan: {proc:new Set(), flat:new Set()},
   externo:   {proc:new Set(), flat:new Set()}
 };
 let TRIBUNAIS = [];
@@ -631,12 +698,12 @@ function alternarTema(){
   aplicarTema(document.documentElement.getAttribute('data-tema')==='escuro' ? 'claro' : 'escuro');
 }
 function mudarAba(nome){
-  ['partes','processos','config'].forEach(n=>{
+  ['partes','processos','metroplan','config'].forEach(n=>{
     $('aba-'+n).classList.toggle('oculto', n!==nome);
     $('tab-'+n).classList.toggle('ativo', n===nome);
   });
   document.documentElement.setAttribute('data-guia', nome);
-  if(nome==='partes'||nome==='processos') ESTADO.modo = nome;
+  if(nome==='partes'||nome==='processos'||nome==='metroplan') ESTADO.modo = nome;
 }
 function montarURL(params){
   return `${$('c-base').value.trim()}?${new URLSearchParams(params).toString()}`;
@@ -698,6 +765,40 @@ function restaurarCache(){
       aplicarLista(c.procs, `cache local (${c.nome||'arquivo'}) — ${new Date(c.quando).toLocaleString('pt-BR')}`);
   }catch(e){}
 }
+/* ================== LISTA DA METROPLAN ================== */
+function aplicarListaMetroplan(processos, fonte){
+  $('mt-processos').value = processos.join('\n');
+  $('mt-qtd').textContent = `${processos.length} processos`;
+  $('mt-qtd').className = 'tag ' + (processos.length?'ok':'zero');
+  $('mt-fonte').textContent = fonte;
+}
+function baixarListaMetroplan(){
+  window.open($('c-url-metroplan').value.trim() || URL_METROPLAN_DOWNLOAD, '_blank');
+  logar('Download da lista da METROPLAN solicitado ao OneDrive.');
+  setTimeout(()=>alert('O arquivo listaMetroplan.txt está sendo baixado.\nArraste-o da pasta Downloads para a área tracejada.'),400);
+}
+function processarArquivoMetroplan(file){
+  if(!file) return;
+  const fr = new FileReader();
+  fr.onload = e => {
+    const procs = normalizarLista(e.target.result);
+    if(!procs.length){ alert(`Nenhum processo válido em ${file.name}.`); return; }
+    aplicarListaMetroplan(procs, `${file.name} — ${procs.length} processos — ${new Date().toLocaleString('pt-BR')}`);
+    try{ localStorage.setItem('djen_lista_metroplan', JSON.stringify({procs, quando:Date.now(), nome:file.name})); }catch(err){}
+    logar(`Lista da METROPLAN carregada de ${file.name}: ${procs.length} processo(s).`);
+    mudarAba('metroplan');
+  };
+  fr.readAsText(file,'UTF-8');
+}
+function carregarTxtMetroplan(ev){ processarArquivoMetroplan(ev.target.files[0]); ev.target.value=''; }
+function restaurarCacheMetroplan(){
+  try{
+    const c = JSON.parse(localStorage.getItem('djen_lista_metroplan')||'null');
+    if(c && c.procs && c.procs.length)
+      aplicarListaMetroplan(c.procs, `cache local (${c.nome||'arquivo'}) — ${new Date(c.quando).toLocaleString('pt-BR')}`);
+  }catch(e){}
+}
+const abaMetroplanAtiva = () => !$('aba-metroplan').classList.contains('oculto');
 (function(){
   ['dragenter','dragover','dragleave','drop'].forEach(ev =>
     document.body.addEventListener(ev, e=>{e.preventDefault();e.stopPropagation();}));
@@ -705,14 +806,17 @@ function restaurarCache(){
   document.body.addEventListener('dragenter', ()=>{c++; $('drop-overlay').classList.add('show');});
   document.body.addEventListener('dragleave', ()=>{c--; if(c<=0){c=0; $('drop-overlay').classList.remove('show');}});
   document.body.addEventListener('drop', e=>{
-    c=0; $('drop-overlay').classList.remove('show'); $('m-drop').classList.remove('hover');
+    c=0; $('drop-overlay').classList.remove('show'); $('m-drop').classList.remove('hover'); $('mt-drop').classList.remove('hover');
     const f = e.dataTransfer.files[0]; if(!f) return;
-    /\.json$/i.test(f.name) ? carregarJSONArquivo(f) : processarArquivoLista(f);
+    /\.json$/i.test(f.name) ? carregarJSONArquivo(f) : (abaMetroplanAtiva() ? processarArquivoMetroplan(f) : processarArquivoLista(f));
   });
   document.addEventListener('DOMContentLoaded', ()=>{
     const z = $('m-drop');
     z.addEventListener('dragover', ()=>z.classList.add('hover'));
     z.addEventListener('dragleave', ()=>z.classList.remove('hover'));
+    const zm = $('mt-drop');
+    zm.addEventListener('dragover', ()=>zm.classList.add('hover'));
+    zm.addEventListener('dragleave', ()=>zm.classList.remove('hover'));
   });
 })();
 
@@ -865,6 +969,41 @@ async function buscarProcessos(){
   logar(`Fim — ${totalNEs} NE(s) em ${comReg} processo(s) — ${ESTADO.resumo.tempo}`);
   guardarResultado('processos');
 }
+/* ================== FLUXO 3: LISTA DA METROPLAN ================== */
+async function buscarMetroplan(){
+  const {ini, fim} = parDatas('mt');
+  const maxTent = +$('mt-tentativas').value||5, pausa = +$('mt-pausa').value||0, esp429 = +$('mt-429').value||30;
+  const lista = normalizarLista($('mt-processos').value);
+  if(!lista.length){ alert('Não há processos na lista. Baixe o listaMetroplan.txt e arraste-o para a área indicada.'); return; }
+  ESTADO = {modo:'metroplan', bruto:[], unicos:[], resumo:{}, log:ESTADO.log, parar:false, inicio:Date.now()};
+  $('mt-btn').disabled = true;
+  logar(`METROPLAN — Início — período ${brData(ini)} a ${brData(fim)} — ${lista.length} processo(s)`);
+  let comReg = 0, totalNEs = 0; const positivos = [];
+  for(let i=0;i<lista.length;i++){
+    if(ESTADO.parar){ logar('Execução interrompida.'); break; }
+    const proc = lista[i];
+    logar(`${i+1}º processo — ${proc}`);
+    $('mt-barra').style.width = (i/lista.length*100).toFixed(1)+'%';
+    $('mt-progresso').textContent = `${i} de ${lista.length} processados · ${totalNEs} NE(s) em ${comReg} processo(s)`;
+    try{
+      const r = await requisitar(montarURL({numeroProcesso:proc,dataDisponibilizacaoInicio:ini,dataDisponibilizacaoFim:fim}), maxTent, esp429);
+      ESTADO.bruto.push([proc, r]);
+      const c = r.count||0; logar(`  count = ${c}`);
+      if(c>0){ comReg++; totalNEs += c; positivos.push(proc); }
+    }catch(e){
+      logar(`  FALHA: ${e.message}`);
+      ESTADO.bruto.push([proc, {status:'erro', message:e.message, count:0, items:[]}]);
+    }
+    if(pausa) await espera(pausa);
+  }
+  $('mt-barra').style.width='100%';
+  $('mt-progresso').textContent = `${lista.length} de ${lista.length} processados`;
+  ESTADO.resumo = {data:ini, dataFim:fim, tipo:'metroplan', pesquisados:lista.length, totalRegistros:totalNEs,
+    processosComRegistro:comReg, positivos, tempo:tempoExec()};
+  $('mt-btn').disabled = false;
+  logar(`Fim — ${totalNEs} NE(s) em ${comReg} processo(s) — ${ESTADO.resumo.tempo}`);
+  guardarResultado('metroplan');
+}
 function pararExecucao(){ ESTADO.parar = true; logar('Solicitada parada...'); }
 function tempoExec(){ const s = Math.round((Date.now()-ESTADO.inicio)/1000); return `${Math.floor(s/60)} min e ${s%60} seg`; }
 
@@ -874,7 +1013,7 @@ function guardarResultado(modo){
   };
   carregarConferidos(modo);
   const temResultado = ESTADO.bruto.length > 0;
-  const pref = modo==='partes' ? 'p' : 'm';
+  const pref = modo==='partes' ? 'p' : (modo==='metroplan' ? 'mt' : 'm');
   $(pref+'-ver').disabled = !temResultado;
   $(pref+'-eml').disabled = !temResultado;
   atualizarAnexos(modo);
@@ -884,7 +1023,7 @@ function guardarResultado(modo){
 /* ================== NOMES DE ARQUIVO ================== */
 function gerarConteudoPAD(modo){
   const R = RESULTADOS[modo]; if(!R) return '';
-  if(modo==='processos')
+  if(modo==='processos'||modo==='metroplan')
     return R.bruto.map(([p,o])=>`${p}\n${JSON.stringify(o)}`).join('\n');
   const r = R.resumo;
   return JSON.stringify({
@@ -896,7 +1035,7 @@ function gerarConteudoPAD(modo){
 }
 function nomeArquivoPAD(modo){
   const r = RESULTADOS[modo].resumo;
-  let n = `TODOS_monitorados_${arqData(r.data)}`;
+  let n = `${modo==='metroplan'?'TODOS_metroplan':'TODOS_monitorados'}_${arqData(r.data)}`;
   if(r.processosComRegistro>0) n += `_POSITIVO_[${r.totalRegistros}NEs][${r.processosComRegistro}Procs]`;
   return n+'.json';
 }
@@ -904,15 +1043,15 @@ function nomeAnexoJSON(modo){
   const R = RESULTADOS[modo]; if(!R) return 'DJEN.json';
   const r = R.resumo;
   if(!r.data) return 'DJEN.json';
-  if(modo==='processos') return nomeArquivoPAD(modo);
+  if(modo==='processos'||modo==='metroplan') return nomeArquivoPAD(modo);
   return `[${arqData(r.data)}] PARTES [${r.processosDistintos} processos] [${r.totalRegistros} notas].json`.replace(/[\\/:*?"<>|]/g,'_');
 }
 function nomeAnexoLog(modo){
   const r = RESULTADOS[modo].resumo;
-  return `LOG_DJEN_${modo==='processos'?'MONITORADOS':'PARTES'}_${arqData(r.data||hoje())}.txt`;
+  return `LOG_DJEN_${modo==='processos'?'MONITORADOS':(modo==='metroplan'?'METROPLAN':'PARTES')}_${arqData(r.data||hoje())}.txt`;
 }
 function atualizarAnexos(modo){
-  const el = $(modo==='partes'?'p-anexos':'m-anexos');
+  const el = $(modo==='partes'?'p-anexos':(modo==='metroplan'?'mt-anexos':'m-anexos'));
   if(!RESULTADOS[modo]){ el.textContent = 'Nenhuma busca executada — os anexos aparecerão aqui.'; return; }
   el.innerHTML = `<b>Anexos do .eml:</b><br>1. ${escapar(nomeAnexoJSON(modo))}<br>2. ${escapar(nomeAnexoLog(modo))}`;
 }
@@ -924,6 +1063,7 @@ const linhaTab = (item, valor) => `<tr>
             <td style="${TD}">${valor}</td>
        </tr>`;
 function assuntoDe(modo){
+  if(modo==='metroplan') return 'NEs Trabalhistas - Automate - Lista METROPLAN - API DJEN';
   return modo==='processos'
     ? 'NEs Trabalhistas - Automate - TODOS Monitorados - API DJEN'
     : 'NEs Trabalhistas - Automate - PARTES Monitoradas - API DJEN';
@@ -932,7 +1072,7 @@ function blocoTribunais(){
   if(!TRIBUNAIS.length) return '';
   const d = s => (TRIBUNAIS.find(t=>t.chave===s)||{}).data || '—';
   const linhas = [
-    `TRT4 - ${d('TRT4')}`, `Tribunais SEM WebJur`,
+    `TRT4 - ${d('TRT4')}`, `TJRS - ${d('TJRS')}`, `TRF4 - ${d('TRF4')}`, `Tribunais SEM WebJur`,
     `TRT2  - ${d('TRT2')}`, `TRT3  - ${d('TRT3')}`, `TRT5  - ${d('TRT5')}`, `TRT6  - ${d('TRT6')}`,
     `TRT11:`, `   AM* - ${d('TRT11-AM')}`, `    RR - ${d('TRT11-RR')}`,
     `TRT15 - ${d('TRT15')}`, `TRT18 - ${d('TRT18')}`, `TRT22 - ${d('TRT22')}`, `TRT23 - ${d('TRT23')}`,
@@ -947,15 +1087,16 @@ function corpoHTML(modo){
   const r = R.resumo;
   const linhas = [ linhaTab('<b>Data</b>', escapar(brData(r.data))) ];
   let intro, extra = '';
-  if(modo==='processos'){
+  if(modo==='processos'||modo==='metroplan'){
+    const ehMetro = modo==='metroplan';
     linhas.push(linhaTab('Número de Registros <b>Totais</b>', r.totalRegistros));
     linhas.push(linhaTab('Número de <b>Processos</b> com Registros', r.processosComRegistro));
     linhas.push(linhaTab('Tempo de Execução', escapar(r.tempo)));
-    intro = `<p>Segue abaixo o resumo da execução do Fluxo <b>API DJEN</b> para <b>TODOS Processos Monitorados</b> (${r.pesquisados} Processos):</p>`;
+    intro = `<p>Segue abaixo o resumo da execução do Fluxo <b>API DJEN</b> para <b>${ehMetro?'Lista da METROPLAN':'TODOS Processos Monitorados'}</b> (${r.pesquisados} Processos):</p>`;
     extra = `
  <p style="margin-top: 30px;">Para o histórico completo dos relatórios acesse a <b><a style="color: #2F4F4F; text-decoration: none;" href="${LISTA_SEC}" target="_blank">Lista SEC - NEs Trabalhistas</a></b></p>
  <p style="margin-top: 30px;">ou na <b><a style="color: #2F4F4F; text-decoration: none;" href="${LISTA_REGISTROS}" target="_blank">Lista Registros NEs Trabalhistas</a></b></p>
-    <p style="margin-top: 30px;">Processos com NE: ${r.positivos.length ? escapar(r.positivos.join('; ')) : `NENHUMA Nota para a Lista de Monitorados no Dia ${escapar(brData(r.data))}.`}</p>`;
+    <p style="margin-top: 30px;">Processos com NE: ${r.positivos.length ? escapar(r.positivos.join('; ')) : `NENHUMA Nota para a ${ehMetro?'Lista da METROPLAN':'Lista de Monitorados'} no Dia ${escapar(brData(r.data))}.`}</p>`;
   }else{
     (r.filtros||[]).forEach(f=>{
       const rotulo = f.nome.replace(/<br> - /g,'_');
@@ -1009,7 +1150,7 @@ function baixarEML(modo){
       'Content-Transfer-Encoding: base64', `Content-Disposition: attachment; filename="${a.nome}"`, '', b64(a.dados), '');
   });
   partes.push(`--${lim}--`,'');
-  baixar(`Email_DJEN_${modo==='processos'?'MONITORADOS':'PARTES'}_${arqData(R.resumo.data)}.eml`, partes.join('\r\n'), 'message/rfc822');
+  baixar(`Email_DJEN_${modo==='processos'?'MONITORADOS':(modo==='metroplan'?'METROPLAN':'PARTES')}_${arqData(R.resumo.data)}.eml`, partes.join('\r\n'), 'message/rfc822');
   logar(`Arquivo .eml (${modo}) gerado — assunto: ${assunto}`);
   setTimeout(()=>alert('.eml baixado. Abra-o com duplo clique — o Outlook exibe o rascunho preenchido, com os dois anexos.'),500);
 }
@@ -1095,7 +1236,7 @@ function fecharJanela(){
 }
 function montarModos(){
   const c = $('vj-modos'); if(!c) return;
-  c.innerHTML = [['partes','Busca por Parte'],['processos','Monitorados']].map(([k,r])=>
+  c.innerHTML = [['partes','Busca por Parte'],['processos','Monitorados'],['metroplan','METROPLAN']].map(([k,r])=>
     `<button data-m="${k}" class="${VJ.origem===k?'on':''}" ${RESULTADOS[k]?'':'disabled'}>${r}</button>`).join('');
   c.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>carregarNoVisualizador(b.dataset.m));
 }
@@ -1106,7 +1247,7 @@ function carregarNoVisualizador(modo){
   VJ.origem = modo;
   carregarConferidos(modo);
   const itens = []; let contagem = 0;
-  if(modo==='processos'){
+  if(modo==='processos'||modo==='metroplan'){
     R.bruto.forEach(([p,o])=>{ contagem += o.count||0; (o.items||[]).forEach(i=>itens.push(Object.assign({},i,{numero_processo_principal:p}))); });
   }else{
     R.unicos.forEach(i=>itens.push(i));
@@ -1223,7 +1364,7 @@ function vjSanfona(tabela,cols,q,termos){
       tbody.appendChild(row);
     });
   });
-  vjStatus(`<b>Origem:</b> ${VJ.origem==='partes'?'Busca por Parte':'Monitorados'} · <b>Arquivo:</b> ${escapar(VJ.arquivo||'busca atual')} · <b>Processos:</b> ${procs} · <b>Notas:</b> ${notas}${sufixoDedup()}`);
+  vjStatus(`<b>Origem:</b> ${rotuloOrigem()} · <b>Arquivo:</b> ${escapar(VJ.arquivo||'busca atual')} · <b>Processos:</b> ${procs} · <b>Notas:</b> ${notas}${sufixoDedup()}`);
 }
 function vjCompacto(tabela,cols,q,termos){
   const tbody=document.createElement('tbody'); tabela.appendChild(tbody);
@@ -1250,7 +1391,7 @@ function vjCompacto(tabela,cols,q,termos){
     cols.forEach((c,i)=>{const td=document.createElement('td'); td.appendChild(celula(item,c,termos)); if(i===0) td.insertBefore(cb,td.firstChild); row.appendChild(td);});
     tbody.appendChild(row);
   });
-  vjStatus(`<b>Origem:</b> ${VJ.origem==='partes'?'Busca por Parte':'Monitorados'} · <b>Processos exibidos:</b> ${vis}${sufixoDedup()}`);
+  vjStatus(`<b>Origem:</b> ${rotuloOrigem()} · <b>Processos exibidos:</b> ${vis}${sufixoDedup()}`);
 }
 function vjClassico(tabela,cols,q,termos){
   const tbody=document.createElement('tbody'); tabela.appendChild(tbody);
@@ -1268,7 +1409,7 @@ function vjClassico(tabela,cols,q,termos){
     cols.forEach(c=>{const td=document.createElement('td'); td.appendChild(celula(item,c,termos)); row.appendChild(td);});
     tbody.appendChild(row);
   });
-  vjStatus(`<b>Origem:</b> ${VJ.origem==='partes'?'Busca por Parte':'Monitorados'} · <b>Notas exibidas:</b> ${vis} (total ${VJ.itens.length})${sufixoDedup()}`);
+  vjStatus(`<b>Origem:</b> ${rotuloOrigem()} · <b>Notas exibidas:</b> ${vis} (total ${VJ.itens.length})${sufixoDedup()}`);
 }
 function celula(item,col,termos){
   const div=document.createElement('div');
@@ -1292,6 +1433,7 @@ function celula(item,col,termos){
   }
   return div;
 }
+function rotuloOrigem(){ return VJ.origem==='partes' ? 'Busca por Parte' : (VJ.origem==='metroplan' ? 'Lista da METROPLAN' : 'Monitorados'); }
 function vjStatus(html){ if($('vj-status')) $('vj-status').innerHTML=html; }
 function carregarJSONArquivo(file){
   if(!file) return;
@@ -1320,7 +1462,9 @@ function carregarJSONArquivo(file){
 }
 
 /* ================== TRIBUNAIS ================== */
-const TRT_ALVO={RS:['TRT4'],SP:['TRT2','TRT15'],MG:['TRT3'],BA:['TRT5'],PE:['TRT6'],PR:['TRT9'],DF:['TRT10'],TO:['TRT10'],AM:['TRT11'],RR:['TRT11'],SC:['TRT12'],GO:['TRT18'],PI:['TRT22'],MT:['TRT23']};
+const TRT_ALVO={RS:['TRT4','TJRS','TRF4'],SP:['TRT2','TRT15'],MG:['TRT3'],BA:['TRT5'],PE:['TRT6'],PR:['TRT9'],DF:['TRT10'],TO:['TRT10'],AM:['TRT11'],RR:['TRT11'],SC:['TRT12'],GO:['TRT18'],PI:['TRT22'],MT:['TRT23']};
+const ORDEM_TOPO=['TRT4','TJRS','TRF4'];
+const NAO_TRT=['TJRS','TRF4'];
 const COM_WEBJUR=['TRT4','TRT9','TRT10','TRT12'];
 const MULTI_UF=['TRT10','TRT11'];
 const numTRT = s => parseInt(String(s).replace(/\D/g,''),10) || 0;
@@ -1340,14 +1484,14 @@ async function buscarTribunais(){
       });
     });
     linhas.sort((a,b)=>{
-      if(a.sigla==='TRT4') return -1;
-      if(b.sigla==='TRT4') return 1;
+      const ia=ORDEM_TOPO.indexOf(a.sigla), ib=ORDEM_TOPO.indexOf(b.sigla);
+      if(ia>-1 || ib>-1){ if(ia===-1) return 1; if(ib===-1) return -1; return ia-ib; }
       if(a.webjur !== b.webjur) return a.webjur ? -1 : 1;
       return numTRT(a.sigla)-numTRT(b.sigla) || a.uf.localeCompare(b.uf);
     });
     TRIBUNAIS = linhas;
     $('t-saida').innerHTML=`<table><thead><tr><th>Tribunal</th><th>UF</th><th>WebJur</th><th>Último envio</th></tr></thead><tbody>${
-      linhas.map(l=>`<tr class="${l.sigla==='TRT4'?'destaque':''}"><td><b>${l.sigla}</b></td><td>${l.uf}</td><td>${l.webjur?'Com WebJur':'Sem WebJur'}</td><td>${l.data}</td></tr>`).join('')}</tbody></table>`;
+      linhas.map(l=>`<tr class="${l.sigla==='TRT4'?'destaque':''}"><td><b>${l.sigla}</b></td><td>${l.uf}</td><td>${NAO_TRT.includes(l.sigla)?'—':(l.webjur?'Com WebJur':'Sem WebJur')}</td><td>${l.data}</td></tr>`).join('')}</tbody></table>`;
     logar(`Tribunais consultados: ${linhas.length} registro(s). As datas seguem no final dos e-mails.`);
   }catch(e){
     $('t-saida').innerHTML=`<p style="color:var(--err)">Erro ao consultar: ${escapar(e.message)}</p>`;
@@ -1378,9 +1522,11 @@ function baixarLog(){
   try{ t = localStorage.getItem('djen_tema') || 'claro'; }catch(e){}
   aplicarTema(t);
 })();
-ligarDatas('p'); ligarDatas('m');
+ligarDatas('p'); ligarDatas('m'); ligarDatas('mt');
 $('c-url-lista').value=URL_LISTA_DOWNLOAD;
+$('c-url-metroplan').value=URL_METROPLAN_DOWNLOAD;
 restaurarCache();
+restaurarCacheMetroplan();
 
 </script>
 <script>
@@ -1426,11 +1572,26 @@ buscarProcessos = async function(){
     ? `✓ Busca concluída: <b>${r.totalRegistros}</b> nota(s) em <b>${r.processosComRegistro}</b> processo(s). Agora clique em <b>Ver resultados</b> e depois em <b>Baixar e-mail</b>.`
     : `✓ Busca concluída: <b>nenhuma nota</b> para os ${r.pesquisados} processos monitorados. Você ainda pode clicar em <b>Baixar e-mail</b>.`, 'ok');
 };
+const _buscarMetroplan = buscarMetroplan;
+buscarMetroplan = async function(){
+  const antes = RESULTADOS.metroplan;
+  status('mt','⏳ Buscando as notas de cada processo… acompanhe a barra abaixo.','info');
+  await _buscarMetroplan();
+  const R = RESULTADOS.metroplan;
+  if(!R || R === antes){ status('mt','A busca não foi feita. Leia a mensagem que apareceu e tente de novo.','erro'); return; }
+  const r = R.resumo;
+  status('mt', r.totalRegistros
+    ? `✓ Busca concluída: <b>${r.totalRegistros}</b> nota(s) em <b>${r.processosComRegistro}</b> processo(s). Agora clique em <b>Ver resultados</b> e depois em <b>Baixar e-mail</b>.`
+    : `✓ Busca concluída: <b>nenhuma nota</b> para os ${r.pesquisados} processos da lista da METROPLAN. Você ainda pode clicar em <b>Baixar e-mail</b>.`, 'ok');
+};
+
 const _parar = pararExecucao;
 pararExecucao = function(){ _parar(); status('m','Parando a busca… aguarde o processo atual terminar.','info'); };
+function pararMetroplan(){ _parar(); status('mt','Parando a busca… aguarde o processo atual terminar.','info'); }
 
 /* clicar na área tracejada também abre a escolha de arquivo */
 $('m-drop').addEventListener('click', e => { if(e.target.tagName !== 'TEXTAREA') $('m-file').click(); });
+$('mt-drop').addEventListener('click', e => { if(e.target.tagName !== 'TEXTAREA') $('mt-file').click(); });
 
 /* ================== AVISO DOS TRIBUNAIS ================== */
 let TRIB_SIT = 'carregando';
@@ -1444,7 +1605,7 @@ function abrirTribunais(){ $('painel-trib').classList.remove('oculto'); }
 function fecharTribunais(){ $('painel-trib').classList.add('oculto'); }
 document.addEventListener('keydown', e => { if(e.key==='Escape') fecharTribunais(); });
 function atualizarAvisoTrib(){
-  ['p','m'].forEach(pref=>{
+  ['p','m','mt'].forEach(pref=>{
     const el = $(pref+'-trib'); if(!el) return;
     const fim = parDatas(pref).fim;
     if(TRIB_SIT === 'carregando'){
@@ -1479,7 +1640,7 @@ buscarTribunais = async function(){
   TRIB_SIT = $('t-saida').querySelector('table') ? 'ok' : 'erro';
   atualizarAvisoTrib();
 };
-['p-data-ini','p-data-fim','m-data-ini','m-data-fim'].forEach(id => $(id).addEventListener('change', atualizarAvisoTrib));
+['p-data-ini','p-data-fim','m-data-ini','m-data-fim','mt-data-ini','mt-data-fim'].forEach(id => $(id).addEventListener('change', atualizarAvisoTrib));
 
 mudarAba('partes');
 buscarTribunais();

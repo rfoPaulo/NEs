@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BDxSUPP — NEs Trabalhistas</title>
+<title>BDxSUPP — Notas Trabalhistas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -260,24 +260,233 @@ summary{cursor:pointer;color:var(--ink-2);font-size:11px;text-transform:uppercas
 .card-transicao.fim .ico{color:var(--ok)}
 .card-transicao .nome-filtro{font-family:var(--font-mono);font-size:15px;color:var(--ink);
   border:var(--bw) solid var(--line);padding:2px var(--s-3);display:inline-block}
+/* ================= VISUAL A — INSTITUCIONAL SUAVE ================= */
+:root{
+  --bg:#F5F7FA; --surface:#FFFFFF; --ink:#1F2937; --ink-2:#4B5563; --line:#E2E8F0;
+  --accent:#0F4C81; --accent-soft:#E8F0F8; --accent-2:#D97706; --ok:#15803D; --err:#B91C1C;
+  --tag-zero:#0F4C81;
+  --font-display:"Inter",-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",-apple-system,"Segoe UI",sans-serif;
+  --bw:1px; --bw-thick:2px; --radius:12px; --shadow:0 1px 3px rgba(15,23,42,.08),0 4px 14px rgba(15,23,42,.05);
+}
+html[data-tema="escuro"]{
+  --bg:#0F172A; --surface:#1E293B; --ink:#F1F5F9; --ink-2:#CBD5E1; --line:#334155;
+  --accent:#7DB4F0; --accent-soft:#1E3A5F; --accent-2:#FBBF24; --ok:#4ADE80; --err:#F87171; --tag-zero:#7DB4F0;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+html[data-guia]{ --accent:#0F4C81 }
+html[data-tema="escuro"][data-guia]{ --accent:#7DB4F0 }
+html:not([data-avancado="1"]) .so-avancado{display:none!important}
+html[data-avancado="1"] .so-basico{display:none!important}
+
+body{font-size:17px;line-height:1.6;background:var(--bg)}
+h1,h2,h3{font-family:var(--font-display);text-transform:none;letter-spacing:-.01em;font-weight:700}
+code{border-radius:6px;border-color:var(--line);padding:1px 6px}
+
+/* topo */
+.masthead{border-bottom:1px solid var(--line);padding:20px 32px;align-items:center}
+.masthead .kicker{font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+.masthead h1{font-size:clamp(24px,3vw,32px);color:var(--accent)}
+.masthead .sub{font-size:15px}
+.masthead .direita{flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px}
+.appnav{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.appnav a{font-size:15px;text-transform:none;letter-spacing:0;border-right:1px solid var(--line);padding:10px 18px}
+.appnav a:hover{background:var(--accent-soft);color:var(--accent)}
+#tema-btn{font-size:15px;text-transform:none;letter-spacing:0;border-radius:10px;border-color:var(--line);min-height:44px}
+#tema-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.chave-av{display:inline-flex!important;align-items:center;gap:10px;cursor:pointer;margin:0!important;
+  font-size:15px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important;
+  border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--surface);user-select:none}
+.chave-av input{position:absolute;opacity:0;width:0;height:0}
+.chave-av .sw{width:44px;height:24px;border-radius:12px;background:#CBD5E1;position:relative;transition:background .2s;flex:none}
+.chave-av .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.chave-av input:checked + .sw{background:var(--accent)}
+.chave-av input:checked + .sw::after{left:23px}
+.chave-av input:focus-visible + .sw{outline:3px solid var(--accent);outline-offset:2px}
+
+main{max-width:1280px}
+.rule{border-top:1px solid var(--line)}
+.band-label{font-size:14px;text-transform:none;letter-spacing:0}
+
+/* abas */
+.nav{border:0;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.nav button{flex:0 1 auto;border:1px solid var(--line)!important;border-radius:12px;font-size:16px;text-transform:none;letter-spacing:0;
+  padding:12px 22px;min-height:50px;background:var(--surface);color:var(--ink-2)}
+.nav button:hover:not(:disabled){background:var(--accent-soft);color:var(--accent)}
+.nav button.ativo{background:var(--accent);color:#fff;border-color:var(--accent)!important}
+html[data-tema="escuro"] .nav button.ativo{color:#0F172A}
+.nav .num{width:26px;height:26px;font-size:13px}
+
+/* cartões */
+.card{border:0;border-radius:16px;box-shadow:var(--shadow);padding:28px}
+.card.raised{box-shadow:var(--shadow)}
+.card > h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.card > h2 .num{display:none}
+.card h3{font-size:17px}
+
+/* formulários */
+label{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600}
+input,select,textarea{border:1.5px solid #CBD5E1;border-radius:10px;font-size:17px;padding:12px 14px;min-height:48px}
+html[data-tema="escuro"] input,html[data-tema="escuro"] select,html[data-tema="escuro"] textarea{border-color:#475569;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:0;border-color:var(--accent)}
+textarea{font-size:14px}
+.hint{font-size:14px}
+.check-linha label{font-size:16px}
+
+/* botões */
+.btn{border:1.5px solid var(--accent);color:var(--accent);background:var(--surface);border-radius:12px;font-size:16px;
+  text-transform:none;letter-spacing:0;font-weight:600;padding:11px 20px;min-height:48px;transition:background .15s}
+.btn:hover{background:var(--accent-soft);color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 85%,#000);color:#fff}
+html[data-tema="escuro"] .btn.primary,html[data-tema="escuro"] .btn.primary:hover{color:#0F172A}
+.btn.block{font-size:19px;padding:16px;min-height:60px;letter-spacing:0}
+.btn.amber{background:#FEF3C7;border-color:#D97706;color:#92400E}
+.btn.amber:hover{background:#FDE68A;color:#78350F;border-color:#D97706}
+.btn.ghost{border-style:solid;border-color:var(--line);color:var(--ink-2)}
+.btn.ghost:hover{background:var(--accent-soft);color:var(--accent)}
+.btn.mini{font-size:14px;padding:6px 12px;min-height:36px;border-radius:8px}
+.btn.brand{border-width:1.5px}
+.btn:disabled{opacity:.45}
+.btn:disabled:hover{background:var(--surface);color:var(--accent)}
+.btn.primary:disabled:hover{background:var(--accent);color:#fff}
+.acoes{gap:10px}
+
+/* avisos */
+.note{border:0;border-radius:12px;background:var(--accent-soft);border-left:4px solid var(--accent);font-size:16px;padding:14px 18px}
+.note.warn{background:#FFF7E6;border-left-color:#D97706}
+.note.ok{background:#ECFDF5;border-left-color:var(--ok)}
+html[data-tema="escuro"] .note.warn{background:#3B2A0B}
+html[data-tema="escuro"] .note.ok{background:#0B3B24}
+.tag{border-radius:999px;text-transform:none;letter-spacing:0;font-size:13px;padding:2px 10px;font-weight:600}
+.status{border-radius:12px;padding:14px 18px;font-size:16px;margin-top:18px}
+.status.info{background:var(--accent-soft);color:var(--ink)}
+.status.ok{background:#ECFDF5;color:#065F46}
+.status.erro{background:#FEF2F2;color:#991B1B}
+html[data-tema="escuro"] .status.ok{background:#0B3B24;color:#BBF7D0}
+html[data-tema="escuro"] .status.erro{background:#3B1111;color:#FECACA}
+.aviso-trib{border-radius:12px;padding:14px 18px;margin-bottom:22px;font-size:16px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.aviso-trib .txt{flex:1;min-width:240px}
+.aviso-trib.ok{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.aviso-trib.atraso{background:#FFF7E6;color:#7C2D12;border:1px solid #F5C26B}
+.aviso-trib.erro{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+.aviso-trib.info{background:var(--accent-soft);color:var(--ink);border:1px solid var(--line)}
+html[data-tema="escuro"] .aviso-trib.ok{background:#0B3B24;color:#BBF7D0;border-color:#166534}
+html[data-tema="escuro"] .aviso-trib.atraso{background:#3B2A0B;color:#FDE68A;border-color:#92400E}
+html[data-tema="escuro"] .aviso-trib.erro{background:#3B1111;color:#FECACA;border-color:#7F1D1D}
+.aviso-trib ul{margin:6px 0 0;padding-left:20px}
+.link{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+
+/* passos */
+.passo{display:flex;gap:16px;align-items:flex-start;margin:0 0 22px}
+.passo .n{width:38px;height:38px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+html[data-tema="escuro"] .passo .n{color:#0F172A}
+.passo .c{flex:1;min-width:0}
+.passo .t{font-weight:700;font-size:18px;margin:4px 0 8px}
+.etapa{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:20px 22px}
+.etapa.pronta{border:1.5px solid var(--ok);background:color-mix(in srgb,var(--ok) 5%,var(--surface))}
+.etapa h3{font-size:18px;text-transform:none}
+.etapa h3 .b{width:34px;height:34px;border-radius:50%;font-size:16px}
+.etapa p{margin-left:48px;font-size:16px;color:var(--ink-2)}
+.etapa .acao{margin-left:48px}
+.ok-inline{font-size:15px;text-transform:none;letter-spacing:0}
+
+.dropzone{border:2px dashed #94A3B8;border-radius:14px;padding:28px;font-size:16px;cursor:pointer}
+.dropzone .dica{font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.dropzone:hover,.dropzone.hover{border-color:var(--accent);background:var(--accent-soft)}
+#drop-overlay{background:color-mix(in srgb,var(--accent) 92%,transparent);border:0;font-family:var(--font-body);text-transform:none;font-size:clamp(26px,4vw,44px)}
+
+/* mais opções / log */
+details.mais{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--surface)}
+details.mais > summary{padding:14px 18px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600;list-style:none}
+details.mais > summary::before{content:"▸ ";color:var(--accent)}
+details.mais[open] > summary::before{content:"▾ "}
+details.mais > .dentro{padding:4px 18px 18px}
+details{border-top:0}
+summary{font-size:15px;text-transform:none;letter-spacing:0}
+#log{border-radius:10px;border:0;font-size:13px;background:#0F172A;color:#E2E8F0}
+
+/* tabelas */
+table{font-size:15px}
+th,td{border:0;border-bottom:1px solid var(--line)}
+thead th{background:#F1F5F9;color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0}
+html[data-tema="escuro"] thead th{background:#0F172A;color:var(--ink)}
+#tab-wrap,#vj-wrap{border:1px solid var(--line);border-radius:12px}
+tr.destaque td{background:var(--accent-soft);color:var(--ink)}
+
+/* métricas */
+.metricas{border:0;gap:12px;background:none}
+.metricas div{border:0!important;border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.metricas span{font-size:14px;text-transform:none;letter-spacing:0}
+.metricas b{font-family:var(--font-body)}
+.conf{border:0;border-radius:14px;box-shadow:var(--shadow)}
+.conf .rot{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.conf .val{font-family:var(--font-body);font-size:17px}
+.conf .barra{height:14px;border:0;border-radius:7px;overflow:hidden;background:var(--line)}
+.conf .barra i{border-radius:7px}
+.conf .detalhe{font-size:15px}
+.conf.completo{border-left:4px solid var(--ok)}
+.progress{height:14px;border:0;border-radius:7px;overflow:hidden;background:var(--line)}
+.progress-txt{font-size:15px;text-transform:none;letter-spacing:0}
+.anexos-lista{border-radius:10px;border-color:var(--line)}
+.sup a,.pje a,.sup .semlink{border-radius:999px;font-size:13px;text-transform:none;letter-spacing:0}
+
+/* janelas */
+.modal,.vj-modal{background:rgba(15,23,42,.6)}
+.modal .cx,.vj-modal .cx{border:0;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal .topo .pos{font-size:15px;text-transform:none;letter-spacing:0}
+.modal .fechar,.vj-fechar{font-size:32px}
+.cabecalho-proc h3{font-size:22px}
+.cabecalho-proc .meta{font-size:15px}
+.nota .rotulo{font-family:var(--font-body);font-size:16px;text-transform:none}
+.nota .campos{font-size:15px}
+.nota .corpo-nota{font-size:17px;line-height:1.8}
+.barra-notas,.legenda-cores{font-size:14px}
+.modal .rod .btn{font-size:17px;min-height:52px}
+.card-transicao .caixa{border-radius:12px}
+.card-transicao .caixa span{font-size:13px;text-transform:none;letter-spacing:0}
+.vj-topo{border-bottom:1px solid var(--line)}
+.vj-modos{border-radius:10px;overflow:hidden}
+.vj-modos button{font-size:14px;text-transform:none;letter-spacing:0}
+#vj-status{font-size:15px;text-transform:none;letter-spacing:0}
+.process-group-header td{font-family:var(--font-body);font-size:16px;text-transform:none}
+.note-badge,.feito-selo,.badge-notas{border-radius:999px;text-transform:none;letter-spacing:0}
+
+/* painel tribunais */
+.painel{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:800;display:grid;place-items:center;padding:20px}
+.painel .cx{background:var(--surface);border-radius:18px;max-width:820px;width:100%;max-height:88vh;overflow:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.painel .cab{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.painel .cab h2{font-size:22px;flex:1}
+.painel .x{background:none;border:0;font-size:32px;cursor:pointer;color:var(--ink-2);line-height:1}
+
+/* atalhos */
+.atalho{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--accent);color:#fff!important;
+  font-weight:700;text-decoration:none;cursor:grab;font-size:16px;box-shadow:var(--shadow)}
+html[data-tema="escuro"] .atalho{color:#0F172A!important}
+.f12-ilustra{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0 0}
+.f12-ilustra kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 8px;background:var(--surface);font-family:var(--font-body);font-weight:700}
+@media (max-width:820px){.masthead{padding:16px}.etapa p,.etapa .acao{margin-left:0}}
+
 </style>
 </head>
 <body>
-<div id="drop-overlay"><div>Solte o arquivo</div></div>
+<div id="drop-overlay"><div>Solte o arquivo aqui</div></div>
 <header class="masthead">
   <div>
     <p class="kicker">Procuradoria-Geral do Estado · RS</p>
-    <h1>BDxSUPP — NEs Trabalhistas</h1>
-    <p class="sub">Cruzamento entre as NEs do BD-1 e as tarefas cadastradas no SUPP: filtros do fluxo PAD, remoção de repetidos e identificação das notas ainda sem providência.</p>
+    <h1>BDxSUPP — Notas Trabalhistas</h1>
+    <p class="sub">Confere quais notas do BD-1 ainda não têm tarefa cadastrada no SUPP.</p>
   </div>
   <div class="direita">
     <nav class="appnav">
       <a href="https://rfopaulo.github.io/NotasTrab/"><span class="pt"></span>DJEN</a>
       <a href="https://rfopaulo.github.io/NotasTrab/bdxsupp.html" class="atual"><span class="pt"></span>BDxSUPP</a>
     </nav>
+      <label class="chave-av" title="Mostra as configurações técnicas"><input type="checkbox" id="chkAvancado"><span class="sw"></span>Modo avançado</label>
     <button id="tema-btn" onclick="alternarTema()">☾ Tema escuro</button>
   </div>
 </header>
+
 <main>
   <nav class="nav">
     <button id="tab-dados" class="ativo" onclick="mudarAba('dados')"><span class="num">1</span>Buscar as notas</button>
@@ -285,39 +494,62 @@ summary{cursor:pointer;color:var(--ink-2);font-size:11px;text-transform:uppercas
     <button id="tab-fim" disabled onclick="mudarAba('fim')"><span class="num">3</span>Resultado</button>
   </nav>
 
+  <!-- ================= PASSO 1 ================= -->
   <section id="aba-dados">
+    <div class="card raised so-avancado">
+      <h2>Instalar os atalhos (só uma vez)</h2>
+      <p style="margin-top:0">Arraste cada botão abaixo até a <b>barra de favoritos</b> do navegador (se ela não aparece, tecle <code>Ctrl+Shift+B</code>). Não é preciso criar de novo a cada uso — só quando o site avisar que o atalho está desatualizado.</p>
+      <div class="acoes">
+        <a class="atalho" id="atalhoBd" href="#">⭐ Baixar notas BD-1</a>
+        <a class="atalho" id="atalhoSupp" href="#">⭐ Coletor SUPP</a>
+      </div>
+      <p class="hint">Versão atual do coletor: <b id="versaoAtual"></b>. Na primeira vez, o navegador pode pedir permissão para ler a área de transferência — clique em <b>Permitir</b>.</p>
+    </div>
+
     <div class="card raised">
-      <h2><span class="num">01</span>Trazer as notas do BD-1</h2>
-      <div class="note"><b>Rede interna.</b> O BD-1 só responde de dentro da rede da PGE, então o arquivo é gerado lá e trazido para cá. Todo o processamento é local.</div>
+      <h2>Passo 1 — Trazer as notas do BD-1</h2>
+      <div class="note">O BD-1 só funciona dentro da rede da PGE. Por isso o arquivo é baixado lá e trazido para cá.</div>
+
       <div class="etapa" id="e1a">
-        <h3><span class="b">A</span>Copie o comando</h3>
-        <p>Ele pergunta a data e baixa a lista de notas do dia.</p>
+        <h3><span class="b">A</span>Abra o BD-1</h3>
+        <p>Use o botão abaixo. A página do BD-1 abre em outra aba.</p>
         <div class="acao">
-          <button class="btn primary" id="btnCopiaBd">Copiar comando</button>
-          <button class="btn ghost" id="btnAbrirBd">↗ Abrir o BD-1</button>
+          <button class="btn primary" id="btnAbrirBd">↗ Abrir o BD-1</button>
+          <button class="btn so-avancado" id="btnCopiaBd">Copiar comando (F12)</button>
           <span id="okBd" class="oculto ok-inline">✓ copiado</span>
         </div>
       </div>
+
       <div class="etapa" id="e1b">
-        <h3><span class="b">B</span>Rode no BD-1</h3>
-        <p>Na página do BD-1, tecle <code>F12</code> → aba <b>Console</b> → cole com <code>Ctrl+V</code> → <code>Enter</code>. Informe a data e o arquivo será baixado.</p>
-      </div>
-      <div class="etapa" id="e1c">
-        <h3><span class="b">C</span>Traga o arquivo para cá</h3>
-        <p>Arraste o arquivo baixado para a área abaixo.</p>
-        <div class="acao" style="display:block">
-          <div class="dropzone" id="drop">
-            <p class="dica">Arraste o arquivo aqui</p>
-            <p style="margin:var(--s-2) 0 0;font-size:12px">ou clique para procurar na pasta Downloads</p>
-            <input type="file" id="file" accept=".json,.txt" class="oculto">
-          </div>
-          <div class="acoes"><button class="btn" id="btnColar">Colar em vez de arrastar</button></div>
-          <div id="okDados" class="oculto note ok" style="margin:var(--s-4) 0 0"></div>
+        <h3><span class="b">B</span>Clique no favorito “⭐ Baixar notas BD-1”</h3>
+        <p>Ele pergunta a data (já vem preenchida com hoje): confira e clique em <b>OK</b>. O arquivo vai para a pasta Downloads.</p>
+        <div class="so-avancado" style="margin-left:48px">
+          <div class="note warn" style="margin:0"><b>Alternativa pelo F12:</b> clique em “Copiar comando”, vá à página do BD-1 e tecle
+            <span class="f12-ilustra"><kbd>F12</kbd> → aba <b>Console</b> → <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>Enter</kbd></span>
+            Se o navegador recusar a colagem, digite <code>allow pasting</code>, tecle <kbd>Enter</kbd> e cole de novo.</div>
         </div>
       </div>
 
-      <div class="grid" style="margin-top:var(--s-5)">
+      <div class="etapa" id="e1c">
+        <h3><span class="b">C</span>Traga o arquivo para cá</h3>
+        <p>Arraste o arquivo baixado para a área abaixo — ou clique nela para procurar na pasta Downloads.</p>
+        <div class="acao" style="display:block">
+          <div class="dropzone" id="drop">
+            <p class="dica">📂 Arraste o arquivo aqui ou clique para procurar</p>
+            <input type="file" id="file" accept=".json,.txt" class="oculto">
+          </div>
+          <div class="acoes so-avancado"><button class="btn" id="btnColar">Colar em vez de arrastar</button></div>
+          <div id="okDados" class="oculto note ok" style="margin:16px 0 0"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:20px">
         <div>
+          <label for="d1">Data das notas</label>
+          <input type="text" id="d1" placeholder="dd/mm/aaaa">
+          <p class="hint">Use a mesma data informada no BD-1.</p>
+        </div>
+        <div class="so-avancado">
           <label for="modoFiltros">Filtros a cruzar com o SUPP</label>
           <select id="modoFiltros">
             <option value="padrao" selected>Filtros padrão (4)</option>
@@ -325,78 +557,92 @@ summary{cursor:pointer;color:var(--ink-2);font-size:11px;text-transform:uppercas
           </select>
           <p class="hint" id="hintFiltros"></p>
         </div>
-        <div>
-          <label for="d1">Data da consulta</label>
-          <input type="text" id="d1" placeholder="dd/mm/aaaa">
-          <p class="hint">Os 12 filtros são sempre contados para o e-mail; o cruzamento com o SUPP roda só nos escolhidos.</p>
-        </div>
       </div>
 
-      <button class="btn primary block" id="btnProcessar" disabled style="margin-top:var(--s-5)">Continuar</button>
+      <button class="btn primary block" id="btnProcessar" disabled style="margin-top:20px">Continuar →</button>
+      <p class="hint so-basico">O botão “Continuar” fica disponível depois que o arquivo for trazido.</p>
 
-      <details>
-        <summary>Opções avançadas</summary>
-        <div style="margin-top:var(--s-5)">
+      <div class="so-avancado">
+        <details class="mais"><summary>Opções avançadas</summary><div class="dentro">
+          <p class="hint" style="margin-top:0">Os 12 filtros são sempre contados para o e-mail; o cruzamento com o SUPP roda só nos escolhidos.</p>
           <label for="filtros">Filtros selecionados — um por linha</label>
           <textarea id="filtros"></textarea>
-          <div class="grid" style="margin-top:var(--s-4)">
+          <div class="grid" style="margin-top:16px">
             <div><label for="dedup">Remover repetidos</label>
               <select id="dedup"><option value="1">Sim (recomendado)</option><option value="0">Não</option></select></div>
             <div><label for="para">Destinatário do e-mail</label>
               <input type="text" id="para" value="paulo-oliveira@pge.rs.gov.br;marcelo-angelo@pge.rs.gov.br"></div>
           </div>
-        </div>
-      </details>
+        </div></details>
+      </div>
     </div>
   </section>
 
+  <!-- ================= PASSO 2 ================= -->
   <section id="aba-supp" class="oculto">
     <div class="card raised">
-      <h2><span class="num">02</span>Verificar as tarefas no SUPP</h2>
-      <div class="note">O SUPP fica em outro domínio, então o programa roda dentro dele, aproveitando a sua sessão já aberta.</div>
+      <h2>Passo 2 — Verificar as tarefas no SUPP</h2>
+      <div id="avisoVersao" class="note warn oculto"></div>
+
       <div class="etapa" id="e2a">
-        <h3><span class="b">A</span>Copie o programa</h3>
-        <p id="txtIds">A lista de processos já vai dentro dele — não precisa copiar mais nada.</p>
+        <h3><span class="b">A</span>Copie a lista de processos</h3>
+        <p id="txtIds">A lista de processos será copiada automaticamente.</p>
         <div class="acao">
-          <button class="btn primary" id="btnCopiaColetor">Copiar programa</button>
-          <button class="btn brand supp" id="btnAbrirSupp">↗ Abrir o SUPP</button>
-          <span id="okColetor" class="oculto ok-inline">✓ copiado</span>
+          <button class="btn primary" id="btnCopiaIds">📋 Copiar lista de processos</button>
+          <button class="btn" id="btnAbrirSupp">↗ Abrir o SUPP</button>
+          <span id="okIds" class="oculto ok-inline">✓ copiada</span>
         </div>
       </div>
+
       <div class="etapa" id="e2b">
-        <h3><span class="b">B</span>Rode no SUPP</h3>
-        <p>No SUPP, tecle <code>F12</code> → aba <b>Console</b> → cole com <code>Ctrl+V</code> → <code>Enter</code>. A coleta começa sozinha; aguarde a barra terminar.</p>
+        <h3><span class="b">B</span>No SUPP, clique no favorito “⭐ Coletor SUPP”</h3>
+        <p>Um painel abre no canto da tela e a coleta começa sozinha. Aguarde a barra azul chegar ao fim e clique em <b>Copiar resultado</b>.</p>
+        <div class="so-avancado" style="margin-left:48px">
+          <div class="note warn" style="margin:0"><b>Alternativa pelo F12:</b>
+            <button class="btn mini" id="btnCopiaColetor">Copiar programa</button> <span id="okColetor" class="oculto ok-inline">✓ copiado</span><br>
+            No SUPP: <span class="f12-ilustra"><kbd>F12</kbd> → aba <b>Console</b> → <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>Enter</kbd></span>
+            Se o navegador recusar a colagem, digite <code>allow pasting</code>, tecle <kbd>Enter</kbd> e cole de novo.</div>
+        </div>
       </div>
+
       <div class="etapa" id="e2c">
-        <h3><span class="b">C</span>Traga o resultado</h3>
-        <p>Clique em <b>Copiar resultado</b> no painel do SUPP e depois no botão abaixo.</p>
+        <h3><span class="b">C</span>Traga o resultado de volta</h3>
+        <p>Depois de clicar em <b>Copiar resultado</b> no painel do SUPP, volte aqui e clique no botão abaixo.</p>
         <div class="acao" style="display:block">
-          <button class="btn primary" id="btnColarSupp">Colar resultado do SUPP</button>
-          <div class="dropzone" id="dropSupp" style="margin-top:var(--s-4);padding:var(--s-5)">
-            <p class="dica">ou arraste o arquivo baixado</p>
+          <button class="btn primary" id="btnColarSupp">📥 Colar resultado do SUPP</button>
+          <div class="dropzone" id="dropSupp" style="margin-top:14px;padding:18px">
+            <p class="dica">…ou arraste aqui o arquivo baixado pelo painel</p>
             <input type="file" id="fileSupp" accept=".json" class="oculto">
           </div>
-          <div id="okSupp" class="oculto note ok" style="margin:var(--s-4) 0 0"></div>
+          <div id="okSupp" class="oculto note ok" style="margin:16px 0 0"></div>
         </div>
       </div>
-      <button class="btn primary block" id="btnCruzar" style="margin-top:var(--s-5)">Ver resultado</button>
+
+      <button class="btn primary block" id="btnCruzar" style="margin-top:20px">Ver resultado →</button>
       <p class="hint" id="hintPular">Se nenhum processo estiver cadastrado no SUPP, siga direto: todas as notas entram na lista de conferência.</p>
     </div>
   </section>
 
+  <!-- ================= PASSO 3 ================= -->
   <section id="aba-fim" class="oculto">
     <div class="card raised">
-      <h2><span class="num">03</span>Notas para conferir</h2>
-      <div class="note warn"><b>Conferência manual.</b> A lista reúne tudo que precisa de olho humano: notas sem tarefa, notas cuja tarefa não corresponde, notas sem data no texto e processos que não puderam ser consultados no SUPP.</div>
+      <h2>Passo 3 — Notas para conferir</h2>
+      <div class="note warn">Estas notas precisam ser olhadas por você: não têm tarefa no SUPP, a tarefa não bate, a data não foi lida ou o processo não pôde ser consultado.</div>
+
       <div class="conf" id="conf">
-        <div class="linha"><span class="rot">Progresso da conferência</span><span class="val" id="conf-nums"></span></div>
+        <div class="linha"><span class="rot">Andamento da conferência</span><span class="val" id="conf-nums"></span></div>
         <div class="barra"><i id="conf-barra"></i></div>
         <div class="detalhe" id="conf-detalhe"></div>
       </div>
+
+      <button class="btn primary block" id="btnRevisar" style="margin-bottom:20px">▶ Começar a revisão, uma nota por vez</button>
+
       <div class="metricas" id="metricas"></div>
+
       <div class="grid-3">
         <div><label for="selFiltro">Filtro</label><select id="selFiltro"></select></div>
-        <div><label for="selVista">Exibir</label>
+        <div><label for="busca">Procurar</label><input type="text" id="busca" placeholder="número do processo, parte, órgão…"></div>
+        <div class="so-avancado"><label for="selVista">Exibir</label>
           <select id="selVista">
             <option value="conferir">Para conferir (todas as pendências)</option>
             <option value="pendentesNaoAnalisadas">— ainda não analisadas</option>
@@ -408,46 +654,48 @@ summary{cursor:pointer;color:var(--ink-2);font-size:11px;text-transform:uppercas
             <option value="tratadas">Já tratadas</option>
             <option value="todos">Todos</option>
           </select></div>
-        <div><label for="busca">Buscar</label><input type="text" id="busca" placeholder="processo, parte, órgão…"></div>
       </div>
-      <div class="acoes" style="margin-top:var(--s-4)">
-        <button class="btn primary" id="btnRevisar">▶ Revisar uma a uma</button>
+      <div class="acoes so-avancado" style="margin-top:14px">
         <button class="btn mini" id="btnMarcarVista">✓ Marcar todos desta vista</button>
         <button class="btn mini" id="btnDesmarcarVista">Desmarcar desta vista</button>
         <button class="btn mini ghost" id="btnLimparMarcas">Limpar todas as marcações</button>
       </div>
-      <div id="tab-wrap" style="margin-top:var(--s-4)"><table id="tab"><thead></thead><tbody></tbody></table></div>
+
+      <div id="tab-wrap" style="margin-top:16px"><table id="tab"><thead></thead><tbody></tbody></table></div>
       <p class="hint" id="rodape-tabela"></p>
+
       <div class="acoes">
+        <button class="btn amber" id="btnEml">✉ Baixar e-mail</button>
         <button class="btn" id="btnCsv">⬇ Planilha deste filtro</button>
-        <button class="btn" id="btnCsvAll">⬇ Planilha de todos</button>
-        <button class="btn amber" id="btnEml">✉ Baixar e-mail (.eml)</button>
+        <button class="btn so-avancado" id="btnCsvAll">⬇ Planilha de todos</button>
       </div>
-      <details>
-        <summary>Regras do cruzamento</summary>
-        <div class="note" style="margin-top:var(--s-5)">
-          A nota só é dada como <b>tratada</b> quando existe tarefa da espécie esperada cuja data de
-          <b>Início</b> coincide com a data da nota. O <b>destinatário</b> é o trecho entre
-          <code>INTIMADO(S) / CITADO(S)</code> e <code>|||</code>.
-        </div>
-        <div class="grid">
-          <div><label for="tipos">Espécies que contam como tratada</label><textarea id="tipos" style="min-height:80px"></textarea></div>
-          <div>
-            <label for="modoData">Comparação da data</label>
-            <select id="modoData">
-              <option value="nota">Início da tarefa = data da nota (recomendado)</option>
-              <option value="qualquer">Ignorar a data — só a espécie</option>
-            </select>
+
+      <div class="so-avancado">
+        <details class="mais"><summary>Regras do cruzamento</summary><div class="dentro">
+          <div class="note">
+            A nota só é dada como <b>tratada</b> quando existe tarefa da espécie esperada cuja data de
+            <b>Início</b> coincide com a data da nota. O <b>destinatário</b> é o trecho entre
+            <code>INTIMADO(S) / CITADO(S)</code> e <code>|||</code>.
           </div>
-        </div>
-        <div class="acoes"><button class="btn" id="btnRecruzar">Recalcular</button></div>
-      </details>
+          <div class="grid">
+            <div><label for="tipos">Espécies que contam como tratada</label><textarea id="tipos" style="min-height:80px"></textarea></div>
+            <div>
+              <label for="modoData">Comparação da data</label>
+              <select id="modoData">
+                <option value="nota">Início da tarefa = data da nota (recomendado)</option>
+                <option value="qualquer">Ignorar a data — só a espécie</option>
+              </select>
+            </div>
+          </div>
+          <div class="acoes"><button class="btn" id="btnRecruzar">Recalcular</button></div>
+        </div></details>
+      </div>
     </div>
   </section>
 
-  <hr class="rule">
-  <p class="band-label">Log de execução</p>
-  <div id="log">Aguardando execução…</div>
+  <details class="mais"><summary>Registro técnico (log de execução)</summary><div class="dentro">
+    <div id="log">Aguardando execução…</div>
+  </div></details>
 </main>
 
 <script type="text/plain" id="srcColetor">
@@ -465,6 +713,7 @@ summary{cursor:pointer;color:var(--ink-2);font-size:11px;text-transform:uppercas
 if (window.__coletorSupp) { window.__coletorSupp.abrir(); return; }
 
 const IDS_EMBUTIDOS = [];
+const VERSAO = "2026.10.1";
 const TIPOS_TAREFA = ["Analisar Intimação", "Analisar Notificação", "Analisar Citação"];
 const LS = "supp_coletor_cfg";
 const cfg = Object.assign({ timeout: 15000, pausa: 400 },
@@ -480,7 +729,7 @@ const soData = s => { const m = String(s ?? "").match(/\d{2}\/\d{2}\/\d{4}/); re
 
 const RE_INICIO   = /^(data\s*(de\s*)?)?inicio$|^inicio\b|^abertura$|^criacao$|^data\s*abertura$/;
 const RE_PROIBIDO = /final|fim|prazo|conclus|termino|encerr|entrega|vencim/;
-const RE_ESPECIE  = /especie|tipo|tarefa|assunto|descricao|nome/;
+const RE_ESPECIE  = /^esp(ecie)?\.?\s*(da\s*)?tarefa|especie|^tipo/;
 
 function mapaColunas(tabela) {
   const ths = [...tabela.querySelectorAll("thead th, thead td")];
@@ -536,11 +785,16 @@ function coleta(id) {
         const tarefas = [...linhas].map((tr, i) => {
           const td = [...tr.querySelectorAll("td")].map(x => x.innerText.trim());
           if (td.length < 3) return null;
-          const tipo = (iEspecie >= 0 && td[iEspecie])
+          const cEsp = tr.querySelector('td[column="especieTarefa.nome"]');
+          const txtEsp = cEsp ? cEsp.innerText.replace(/\s+/g, " ").trim() : "";
+          const integracao = !!(cEsp && [...cEsp.querySelectorAll(".mat-icon, mat-icon")]
+            .some(x => x.textContent.trim() === "cloud" || /integra/i.test(x.title || "")));
+          const tipo = txtEsp ? txtEsp
+            : (iEspecie >= 0 && td[iEspecie])
             ? td[iEspecie]
             : (td.find(v => TIPOS_TAREFA.some(t => norm(v).includes(norm(t)))) || td[2] || "");
           const data = iInicio >= 0 ? soData(td[iInicio]) : "";
-          return { id: idDaTarefa(tr), ordem: i, tipo, data };
+          return { id: idDaTarefa(tr), ordem: i, tipo, data, integracao };
         }).filter(Boolean);
 
         if (tarefas.length) fim({ tarefas, colunaInicio: iInicio >= 0 ? rotulos[iInicio] : null, rotulos });
@@ -577,7 +831,7 @@ async function coletar(ids) {
 
   prog(ids.length, ids.length, "");
   RESULTADO = { gerado: new Date().toISOString(), tiposTarefa: TIPOS_TAREFA,
-                campoData: "Início", itens: saida };
+                campoData: "Início", versao: VERSAO, itens: saida };
   const ok = saida.filter(s => !s.erro).length;
   const falhas = saida.length - ok;
   log(`Concluído: ${ok}/${saida.length} sem erro.`, "ok");
@@ -611,7 +865,7 @@ painel.style.cssText = `position:fixed;right:16px;bottom:16px;width:400px;z-inde
   box-shadow:0 10px 40px rgba(0,0,0,.6)`;
 painel.innerHTML = `
 <div style="background:#101114;padding:11px 14px;display:flex;align-items:center;gap:10px;cursor:move" id="sc_cab">
-  <b style="font-size:13px;letter-spacing:.06em;text-transform:uppercase">Coletor SUPP</b>
+  <b style="font-size:13px;letter-spacing:.06em;text-transform:uppercase">Coletor SUPP · v${VERSAO}</b>
   <span style="flex:1"></span>
   <span id="sc_prog" style="font:11px monospace;color:#9AA1AC"></span>
   <button id="sc_fechar" style="background:none;border:0;color:#9AA1AC;cursor:pointer;font-size:19px;line-height:1">×</button>
@@ -655,10 +909,10 @@ document.body.appendChild(painel);
 
 $("timeout").value = cfg.timeout;
 $("timeout").oninput = e => { cfg.timeout = Math.max(2000, +e.target.value || 10000); salvar(); };
-$("fechar").onclick = () => painel.remove();
+$("fechar").onclick = () => { painel.remove(); window.__coletorSupp = null; };
 $("parar").onclick = () => { parar = true; };
 $("rodar").onclick = () => {
-  const ids = [...new Set($("ids").value.split(/[\s,;]+/).map(s => s.trim()).filter(s => /^\d+$/.test(s)))];
+  const ids = [...new Set($("ids").value.replace(/^\s*BDXSUPP_IDS:[^:]*:/, "").split(/[\s,;]+/).map(s => s.trim()).filter(s => /^\d+$/.test(s)))];
   if (!ids.length) return alert("Cole primeiro os IDs dos processos.");
   $("log").innerHTML = "";
   log(`coletando ${ids.length} processo(s)…`, "ok");
@@ -687,8 +941,25 @@ if (IDS_EMBUTIDOS.length) {
     coletar(IDS_EMBUTIDOS);
   }, 900);
 } else {
-  $("aviso").innerHTML = "Cole abaixo os IDs dos processos e clique em <b>Coletar tarefas</b>.";
-  log("Pronto.", "ok");
+  $("aviso").innerHTML = "Lendo a lista de processos copiada no site…";
+  const iniciar = ids => {
+    $("ids").value = ids.join("\n");
+    $("boxIds").style.display = "none";
+    $("aviso").innerHTML = `<b>${ids.length}</b> processos recebidos · aguarde a coleta terminar`;
+    log(`${ids.length} processos lidos da área de transferência`, "ok");
+    coletar(ids);
+  };
+  (navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : Promise.reject())
+    .then(t => {
+      const m = String(t || "").match(/^\s*BDXSUPP_IDS:[^:]*:([\d,\s]*)/);
+      const ids = m ? [...new Set(m[1].split(/[\s,]+/).filter(s => /^\d+$/.test(s)))] : [];
+      if (!ids.length) throw new Error("vazio");
+      iniciar(ids);
+    })
+    .catch(() => {
+      $("aviso").innerHTML = "Não consegui ler a lista sozinho. Volte ao site, clique em <b>Copiar lista de processos</b>, depois clique na caixa abaixo, tecle <b>Ctrl+V</b> e clique em <b>Coletar tarefas</b>.";
+      log("Pronto.", "ok");
+    });
 }
 })();
 
@@ -1003,7 +1274,7 @@ $('btnProcessar').onclick = () => {
 
   const ids = idsSupp();
   $('txtIds').innerHTML = ids.length
-    ? `Os <b>${ids.length}</b> processos já vão dentro dele — não precisa copiar mais nada.`
+    ? `Os <b>${ids.length}</b> processos serão copiados pelo botão abaixo.`
     : `<b>Nenhum processo dos filtros está cadastrado no SUPP.</b> Pode seguir direto para o resultado.`;
   $('hintPular').textContent = ids.length
     ? 'Se algum processo não puder ser consultado, ele entra na lista de conferência.'
@@ -1039,6 +1310,7 @@ function receberSupp(j){
   $('okSupp').classList.remove('oculto');
   $('e2c').classList.add('pronta');
   logar(`SUPP: ${n} processos recebidos, ${erros} não consultados.`);
+  verificarVersao(j);
   if(j.campoData) logar(`Data das tarefas lida da coluna "${j.campoData}".`);
 }
 $('btnColarSupp').onclick = async () => {
@@ -1580,8 +1852,8 @@ function renderNota(sentido){
   $('rv-rod').innerHTML = `
     <button class="btn" id="rv-voltar" ${POS===0?'disabled':''}>← Anterior</button>
     <span class="espaco"></span>
-    ${marcada ? `<button class="btn" id="rv-desmarcar">Desmarcar analisada</button>`
-              : `<button class="btn primary" id="rv-marcar">✓ Marcar analisada e avançar</button>`}
+    ${marcada ? `<button class="btn" id="rv-desmarcar">Desfazer “já analisei”</button>`
+              : `<button class="btn primary" id="rv-marcar">✓ Já analisei — próxima</button>`}
     <button class="btn" id="rv-proxima">${ultimo?'Concluir':'Próxima'} →</button>`;
   $('rv-voltar').onclick = voltar;
   $('rv-proxima').onclick = avancar;
@@ -1712,5 +1984,54 @@ aplicarModoFiltros();
 $('tipos').value = TIPOS_PADRAO.join('\n');
 $('d1').value = hoje();
 </script>
+<script>
+/* ================== MODO AVANÇADO ================== */
+function aplicarAvancado(on){
+  document.documentElement.setAttribute('data-avancado', on ? '1' : '0');
+  document.getElementById('chkAvancado').checked = on;
+  try{ localStorage.setItem('notastrab_avancado', on ? '1' : '0'); }catch(e){}
+  if(!on && typeof aoDesligarAvancado === 'function') aoDesligarAvancado();
+}
+document.getElementById('chkAvancado').onchange = e => aplicarAvancado(e.target.checked);
+aplicarAvancado((()=>{ try{ return localStorage.getItem('notastrab_avancado')==='1'; }catch(e){ return false; } })());
+
+const VERSAO_COLETOR = "2026.10.1";
+$('versaoAtual').textContent = VERSAO_COLETOR;
+
+/* ---------- atalhos (favoritos) fixos ---------- */
+const BM_BD = "(async()=>{const h=new Date(),p=n=>String(n).padStart(2,'0');" +
+  "const d=prompt('Data das notas (dd/mm/aaaa):',p(h.getDate())+'/'+p(h.getMonth()+1)+'/'+h.getFullYear());if(!d)return;" +
+  "const u=location.origin+'/app/nes_trab?json=&todas=&d1='+encodeURIComponent(d)+'&origem=cache&_='+Date.now();" +
+  "const r=await fetch(u,{credentials:'include',headers:{'X-Requested-With':'XMLHttpRequest'}});" +
+  "const t=await r.text();const b=new Blob([t],{type:'application/json'});const a=document.createElement('a');" +
+  "a.href=URL.createObjectURL(b);a.download='notas_'+d.split('/').join('-')+'.json';a.click();" +
+  "alert('Arquivo baixado. Volte ao site BDxSUPP e arraste o arquivo para a área indicada.');})();";
+$('atalhoBd').href   = 'javascript:' + encodeURIComponent(BM_BD);
+$('atalhoSupp').href = 'javascript:' + encodeURIComponent($('srcColetor').textContent.trim());
+['atalhoBd','atalhoSupp'].forEach(id => $(id).onclick = e => {
+  e.preventDefault();
+  alert('Não clique aqui: segure o botão do mouse sobre ele e arraste até a barra de favoritos do navegador.');
+});
+
+/* ---------- copiar só a lista de IDs ---------- */
+$('btnCopiaIds').onclick = e => {
+  const ids = idsSupp();
+  if(!ids.length) return alert('Nenhum processo dos filtros está cadastrado no SUPP. Pode clicar direto em "Ver resultado".');
+  copiar('BDXSUPP_IDS:' + VERSAO_COLETOR + ':' + ids.join(','), 'okIds', e.target);
+};
+
+function verificarVersao(j){
+  const el = $('avisoVersao');
+  if(j.versao === VERSAO_COLETOR){ el.classList.add('oculto'); return; }
+  el.innerHTML = `⚠️ <b>O favorito “Coletor SUPP” está desatualizado</b> (versão ${escapar(j.versao||'antiga')}; a atual é ${VERSAO_COLETOR}).
+    O resultado foi aceito normalmente, mas peça para reinstalar o atalho (Modo avançado → Instalar os atalhos).`;
+  el.classList.remove('oculto');
+}
+
+/* ---------- abrir BD-1 marca a etapa A ---------- */
+$('btnAbrirBd').addEventListener('click', () => $('e1a').classList.add('pronta'));
+$('btnAbrirSupp').addEventListener('click', () => $('e2a').classList.add('pronta'));
+</script>
+
 </body>
 </html>

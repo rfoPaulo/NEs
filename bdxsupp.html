@@ -479,8 +479,8 @@ html[data-tema="escuro"] .atalho{color:#0F172A!important}
   </div>
   <div class="direita">
     <nav class="appnav">
-      <a href="https://rfopaulo.github.io/NotasTrab/"><span class="pt"></span>DJEN</a>
-      <a href="https://rfopaulo.github.io/NotasTrab/bdxsupp.html" class="atual"><span class="pt"></span>BDxSUPP</a>
+      <a href="https://rfopaulo.github.io/NEs/"><span class="pt"></span>DJEN</a>
+      <a href="https://rfopaulo.github.io/NEs/bdxsupp.html" class="atual"><span class="pt"></span>BDxSUPP</a>
     </nav>
       <label class="chave-av" title="Mostra as configurações técnicas"><input type="checkbox" id="chkAvancado"><span class="sw"></span>Modo avançado</label>
     <button id="tema-btn" onclick="alternarTema()">☾ Tema escuro</button>
@@ -514,8 +514,8 @@ html[data-tema="escuro"] .atalho{color:#0F172A!important}
         <h3><span class="b">A</span>Abra o BD-1</h3>
         <p>Use o botão abaixo. A página do BD-1 abre em outra aba.</p>
         <div class="acao">
-          <button class="btn primary" id="btnAbrirBd">↗ Abrir o BD-1</button>
           <button class="btn so-avancado" id="btnCopiaBd">Copiar comando (F12)</button>
+          <button class="btn primary" id="btnAbrirBd">↗ Abrir o BD-1</button>
           <span id="okBd" class="oculto ok-inline">✓ copiado</span>
         </div>
       </div>
@@ -552,8 +552,8 @@ html[data-tema="escuro"] .atalho{color:#0F172A!important}
         <div class="so-avancado">
           <label for="modoFiltros">Filtros a cruzar com o SUPP</label>
           <select id="modoFiltros">
-            <option value="padrao" selected>Filtros padrão (4)</option>
-            <option value="todos">Todos os filtros (12)</option>
+            <option value="padrao" selected>Filtros padrão (6)</option>
+            <option value="todos">Todos os filtros (14)</option>
           </select>
           <p class="hint" id="hintFiltros"></p>
         </div>
@@ -564,7 +564,7 @@ html[data-tema="escuro"] .atalho{color:#0F172A!important}
 
       <div class="so-avancado">
         <details class="mais"><summary>Opções avançadas</summary><div class="dentro">
-          <p class="hint" style="margin-top:0">Os 12 filtros são sempre contados para o e-mail; o cruzamento com o SUPP roda só nos escolhidos.</p>
+          <p class="hint" style="margin-top:0">Os 14 filtros são sempre contados para o e-mail; o cruzamento com o SUPP roda só nos escolhidos.</p>
           <label for="filtros">Filtros selecionados — um por linha</label>
           <textarea id="filtros"></textarea>
           <div class="grid" style="margin-top:16px">
@@ -972,17 +972,18 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const IDX = {PRAZO:5,PUB:6,DISP:7,PROC:8,SUPP:9,FONTE:10,ORGAO:11,TEXTO:12,TERMOS:13,
              CITADOS:16,UF:17,COMARCA:18,DIARIO:19,TIPO:20,PARTE:23,CAPTURA:27};
 
-/* Os 12 filtros do fluxo PAD, na ordem exata da tabela do e-mail */
+/* Os 14 filtros do fluxo PAD, na ordem exata da tabela do e-mail */
 const FILTROS_TODOS = ["#proc","[exprovas] [n] #pge","[corag]","GRAFICAS]",
   "[audiencia] [s]","[pauta] [s]","[audiencia] [n] #pge_repint","[pauta] [n] #pge_repint",
-  "[audiencia] [n] PGE_Extinta","[pauta] [n] #PGE_Extinta","int[CEEE","[ELETRICA PARTICIPACOES]"];
-const FILTROS_PADRAO = ["[audiencia] [s]","[pauta] [s]","int[CEEE","[ELETRICA PARTICIPACOES]"];
-const FILTROS_DETALHE = ["[audiencia] [s]","[pauta] [s]","int[CEEE","[ELETRICA PARTICIPACOES]"];
+  "[audiencia] [n] PGE_Extinta","[pauta] [n] #PGE_Extinta","int[CEEE","[ELETRICA PARTICIPACOES]","[METRO","METROPOLITANO]"];
+const FILTROS_PADRAO = ["[audiencia] [s]","[pauta] [s]","int[CEEE","[ELETRICA PARTICIPACOES]","[METRO","METROPOLITANO]"];
+const FILTROS_DETALHE = ["[audiencia] [s]","[pauta] [s]","int[CEEE","[ELETRICA PARTICIPACOES]","[METRO","METROPOLITANO]"];
 /* Filtro que "absorve": o que já apareceu no filtro-pai sai como duplicado.
    O valor inicial permanece a contagem bruta — a limpeza só afeta os duplicados. */
 const ABSORVIDO_POR = {
   "[pauta] [s]": "[audiencia] [s]",
   "[ELETRICA PARTICIPACOES]": "int[CEEE",
+  "METROPOLITANO]": "[METRO",
   "GRAFICAS]": "[corag]"
 };
 const NAO_PESQUISADO = "Não Pesquisado";
@@ -1247,10 +1248,10 @@ $('btnProcessar').onclick = () => {
   BASE = DADOS.map(normaliza);
   PORPROC = indexarPorProcesso(BASE);
 
-  /* contagem BRUTA dos 12 filtros — valor inicial da tabela do e-mail */
+  /* contagem BRUTA dos 14 filtros — valor inicial da tabela do e-mail */
   BRUTOS = {};
   for(const f of FILTROS_TODOS) BRUTOS[f] = selecionar(BASE, f).length;
-  logar(`Contagem dos 12 filtros: ${FILTROS_TODOS.map(f=>`${f}=${BRUTOS[f]}`).join(' · ')}`);
+  logar(`Contagem dos 14 filtros: ${FILTROS_TODOS.map(f=>`${f}=${BRUTOS[f]}`).join(' · ')}`);
 
   const chavesPai = {};
   for(const f of escolhidos){
